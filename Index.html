@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Tracking System</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, sans-serif;
+    }
+
+    body{
+        background:linear-gradient(135deg,#0f172a,#1e293b);
+        color:white;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        min-height:100vh;
+    }
+
+    .container{
+        width:90%;
+        max-width:700px;
+        background:rgba(255,255,255,0.08);
+        padding:30px;
+        border-radius:15px;
+        backdrop-filter:blur(10px);
+        box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    h1{
+        text-align:center;
+        margin-bottom:20px;
+    }
+
+    .search-box{
+        display:flex;
+        gap:10px;
+        margin-bottom:25px;
+    }
+
+    input{
+        flex:1;
+        padding:12px;
+        border:none;
+        border-radius:8px;
+        outline:none;
+    }
+
+    button{
+        padding:12px 20px;
+        background:#00c896;
+        color:white;
+        border:none;
+        border-radius:8px;
+        cursor:pointer;
+    }
+
+    button:hover{
+        background:#00a97f;
+    }
+
+    .tracking-card{
+        display:none;
+        background:rgba(255,255,255,0.1);
+        padding:20px;
+        border-radius:10px;
+    }
+
+    .status{
+        color:#00ff99;
+        font-weight:bold;
+    }
+
+    .timeline{
+        margin-top:15px;
+    }
+
+    .step{
+        padding:10px;
+        border-left:3px solid #00c896;
+        margin-bottom:10px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📍 Smart Tracking System</h1>
+
+    <div class="search-box">
+        <input type="text" id="trackingId" placeholder="Enter Tracking ID">
+        <button onclick="track()">Track</button>
+    </div>
+
+    <div class="tracking-card" id="result">
+        <h2>Tracking Details</h2>
+        <p><strong>ID:</strong> <span id="idValue"></span></p>
+        <p><strong>Status:</strong> <span class="status">In Transit</span></p>
+
+        <div class="timeline">
+            <div class="step">📦 Package Received</div>
+            <div class="step">🚚 Dispatched from Warehouse</div>
+            <div class="step">🛣️ In Transit</div>
+            <div class="step">🏠 Out for Delivery</div>
+        </div>
+    </div>
+</div>
+
+<script>
+function track() {
+    let trackingId = document.getElementById("trackingId").value;
+
+    if(trackingId.trim() === ""){
+        alert("Please enter a Tracking ID");
+        return;
+    }
+
+    document.getElementById("result").style.display = "block";
+    document.getElementById("idValue").textContent = trackingId;
+}
+</script>
+
+</body>
+  </html>
